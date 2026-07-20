@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nexus | Multipurpose AI Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-sparkles logo-icon"></i>
+                <h2>AI Nexus</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="image-studio">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Image Studio</span>
+                </li>
+                <li class="nav-item" data-target="poem-studio">
+                    <i class="fa-solid fa-feather"></i>
+                    <span>Poetry AI</span>
+                </li>
+                <li class="nav-item" data-target="fitness-studio">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span>Fitness AI</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Page 1: Image Studio -->
+            <section id="image-studio" class="page-section active">
+                <header class="section-header">
+                    <h1>AI Image Studio</h1>
+                    <p>Generate breathtaking art or transform your photos into stunning styles.</p>
+                </header>
+                
+                <div class="grid-layout">
+                    <!-- Generation Form -->
+                    <div class="glass-card panel">
+                        <h3>Generate New Image</h3>
+                        <div class="form-group">
+                            <label for="image-prompt">What do you want to see?</label>
+                            <textarea id="image-prompt" placeholder="A futuristic city in the clouds..." rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="image-style">Art Style</label>
+                            <select id="image-style">
+                                <option value="none">Realistic / Default</option>
+                                <option value="ghibli">Studio Ghibli (Anime)</option>
+                                <option value="disney">Disney Pixar 3D</option>
+                                <option value="greyscale">Noir Sketch (Greyscale)</option>
+                                <option value="cyberpunk">Cyberpunk Neon</option>
+                                <option value="fantasy">Epic Fantasy Painting</option>
+                            </select>
+                        </div>
+                        <button id="btn-generate-image" class="primary-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Art</button>
+                        
+                        <div class="divider"><span>OR</span></div>
+                        
+                        <h3>Transform Photo</h3>
+                        <div class="form-group file-upload">
+                            <label for="image-upload" class="upload-label">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Choose an image to stylize</span>
+                            </label>
+                            <input type="file" id="image-upload" accept="image/*">
+                        </div>
+                        <button id="btn-transform-image" class="secondary-btn"><i class="fa-solid fa-filter"></i> Apply Style Filter</button>
+                    </div>
+                    
+                    <!-- Result Area -->
+                    <div class="glass-card result-panel">
+                        <div id="image-loading" class="loader hidden">
+                            <div class="spinner"></div>
+                            <p>Dreaming up your image...</p>
+                        </div>
+                        <div id="image-result" class="result-content hidden">
+                            <img id="generated-img" src="" alt="Generated AI Art">
+                            <div class="actions">
+                                <a id="download-img-btn" href="#" download="ai_art.png" class="icon-btn"><i class="fa-solid fa-download"></i> Download</a>
+                            </div>
+                        </div>
+                        <div id="image-placeholder" class="placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <p>Your creation will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 2: Poem Studio -->
+            <section id="poem-studio" class="page-section">
+                <header class="section-header">
+                    <h1>Poetry AI</h1>
+                    <p>Weave words of emotion and form with intelligent verse generation.</p>
+                </header>
+                
+                <div class="grid-layout">
+                    <!-- Generation Form -->
+                    <div class="glass-card panel">
+                        <div class="form-group">
+                            <label for="poem-topic">Subject / Topic</label>
+                            <input type="text" id="poem-topic" placeholder="e.g., A lone wolf in the snow, The passage of time...">
+                        </div>
+                        
+                        <div class="form-group row">
+                            <div class="col">
+                                <label for="poem-emotion">Emotion / Tone</label>
+                                <select id="poem-emotion">
+                                    <option value="melancholic">Melancholic & Sad</option>
+                                    <option value="happy">Joyful & Happy</option>
+                                    <option value="romantic">Romantic & Passionate</option>
+                                    <option value="mysterious">Mysterious & Eerie</option>
+                                    <option value="heroic">Heroic & Inspiring</option>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <label for="poem-form">Poetic Form</label>
+                                <select id="poem-form">
+                                    <option value="free verse">Free Verse</option>
+                                    <option value="haiku">Haiku</option>
+                                    <option value="sonnet">Sonnet</option>
+                                    <option value="rhyming ballad">Rhyming Ballad</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button id="btn-generate-poem" class="primary-btn"><i class="fa-solid fa-pen-nib"></i> Compose Poem</button>
+                    </div>
+                    
+                    <!-- Result Area -->
+                    <div class="glass-card result-panel poem-result-card">
+                        <div id="poem-loading" class="loader hidden">
+                            <div class="spinner"></div>
+                            <p>Summoning the muse...</p>
+                        </div>
+                        <div id="poem-result" class="result-content hidden">
+                            <div class="poem-display">
+                                <p id="generated-poem"></p>
+                            </div>
+                            <div class="actions">
+                                <button id="btn-read-poem" class="icon-btn"><i class="fa-solid fa-volume-high"></i> Listen</button>
+                                <button id="btn-copy-poem" class="icon-btn"><i class="fa-solid fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div id="poem-placeholder" class="placeholder">
+                            <i class="fa-solid fa-scroll"></i>
+                            <p>Your verses will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 3: Fitness Studio -->
+            <section id="fitness-studio" class="page-section">
+                <header class="section-header">
+                    <h1>Fitness & Nutrition AI</h1>
+                    <p>Personalized workout routines and macro splits based on your metrics.</p>
+                </header>
+                
+                <div class="grid-layout fitness-layout">
+                    <!-- Input Form -->
+                    <div class="glass-card panel">
+                        <div class="form-group row">
+                            <div class="col">
+                                <label for="fit-height">Height (cm)</label>
+                                <input type="number" id="fit-height" placeholder="175">
+                            </div>
+                            <div class="col">
+                                <label for="fit-weight">Weight (kg)</label>
+                                <input type="number" id="fit-weight" placeholder="70">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <div class="col">
+                                <label for="fit-age">Age</label>
+                                <input type="number" id="fit-age" placeholder="25">
+                            </div>
+                            <div class="col">
+                                <label for="fit-gender">Gender</label>
+                                <select id="fit-gender">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fit-activity">Activity Level</label>
+                            <select id="fit-activity">
+                                <option value="sedentary">Sedentary (Office job)</option>
+                                <option value="light">Light (1-3 days/week)</option>
+                                <option value="moderate" selected>Moderate (3-5 days/week)</option>
+                                <option value="active">Active (6-7 days/week)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fit-goal">Primary Goal</label>
+                            <select id="fit-goal">
+                                <option value="muscle_gain">Build Muscle (Hypertrophy)</option>
+                                <option value="weight_loss">Lose Fat (Cut)</option>
+                                <option value="maintenance">Maintain & Recomp</option>
+                            </select>
+                        </div>
+                        
+                        <button id="btn-generate-plan" class="primary-btn"><i class="fa-solid fa-heart-pulse"></i> Generate My Plan</button>
+                    </div>
+                    
+                    <!-- Result Area -->
+                    <div class="glass-card result-panel fitness-results hidden" id="fitness-result">
+                        <div class="metrics-dashboard">
+                            <div class="metric-box">
+                                <h4>BMI</h4>
+                                <span id="res-bmi" class="value">--</span>
+                            </div>
+                            <div class="metric-box">
+                                <h4>BMR</h4>
+                                <span id="res-bmr" class="value">--</span> <small>kcal</small>
+                            </div>
+                            <div class="metric-box highlight">
+                                <h4>Daily Target</h4>
+                                <span id="res-tdee" class="value">--</span> <small>kcal</small>
+                            </div>
+                        </div>
+                        
+                        <div class="macros-dashboard">
+                            <h4>Target Macros</h4>
+                            <div class="macro-bars">
+                                <div class="macro">
+                                    <span class="label">Protein</span>
+                                    <div class="bar-container"><div class="bar protein" style="width: 30%"></div></div>
+                                    <span id="res-protein" class="val">--g</span>
+                                </div>
+                                <div class="macro">
+                                    <span class="label">Carbs</span>
+                                    <div class="bar-container"><div class="bar carbs" style="width: 45%"></div></div>
+                                    <span id="res-carbs" class="val">--g</span>
+                                </div>
+                                <div class="macro">
+                                    <span class="label">Fats</span>
+                                    <div class="bar-container"><div class="bar fats" style="width: 25%"></div></div>
+                                    <span id="res-fats" class="val">--g</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="workout-schedule">
+                            <h4>7-Day Routine</h4>
+                            <ul id="workout-list" class="timeline">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/image_studio.js"></script>
+    <script src="/static/js/poem_studio.js"></script>
+    <script src="/static/js/workout_studio.js"></script>
+</body>
+</html>
